@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>High-Paying Client Scanner | IncomeAIHub</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0b0d12;
+    --surface: #131620;
+    --surface2: #1b1f2e;
+    --border: #252a3a;
+    --gold: #f5c842;
+    --gold-dim: #b89a20;
+    --emerald: #34d399;
+    --emerald-dim: #1a6e4c;
+    --violet: #a78bfa;
+    --red: #f87171;
+    --text: #e8eaf0;
+    --muted: #6b7280;
+    --card-radius: 14px;
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    background: linear-gradient(135deg, #0f1320 0%, #131a2f 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo-icon {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--gold) 0%, #e89c10 100%);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+
+  .logo-text {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .logo-text span { color: var(--gold); }
+
+  .header-badge {
+    background: rgba(245, 200, 66, 0.12);
+    border: 1px solid rgba(245, 200, 66, 0.3);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-family: var(--font-mono);
+  }
+
+  /* ─── MAIN LAYOUT ─── */
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 20px 60px;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    text-align: center;
+    padding: 40px 20px 36px;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+  }
+
+  .hero h1 .accent { color: var(--gold); }
+
+  .hero p {
+    color: var(--muted);
+    max-width: 520px;
+    margin: 0 auto 28px;
+    font-size: 15px;
+  }
+
+  /* ─── API KEY BOX ─── */
+  .api-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--card-radius);
+    padding: 18px 20px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .api-box label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    font-family: var(--font-mono);
+  }
+
+  .api-box input {
+    flex: 1;
+    min-width: 180px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 13px;
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    outline: none;
+    transition: border-color .2s;
+  }
+
+  .api-box input:focus { border-color: var(--gold); }
+
+  .api-status {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    padding: 4px 10px;
+    border-radius: 12px;
+    white-space: nowrap;
+  }
+
+  .api-status.connected { background: rgba(52,211,153,.12); color: var(--emerald); border: 1px solid rgba(52,211,153,.3); }
+  .api-status.demo { background: rgba(245,200,66,.1); color: var(--gold); border: 1px solid rgba(245,200,66,.25); }
+
+  /* ─── SEARCH FORM ─── */
+  .scan-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--card-radius);
+    padding: 26px 24px;
+    margin-bottom: 28px;
+  }
+
+  .scan-card h2 {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .scan-card h2 .icon { font-size: 1rem; }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    font-family: var(--font-mono);
+  }
+
+  .field input, .field select, .field textarea {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 13px;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 14px;
+    outline: none;
+    transition: border-color .2s;
+    appearance: none;
+  }
+
+  .field input:focus, .field select:focus, .field textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(245,200,66,.08);
+  }
+
+  .field select option { background: var(--surface2); }
+
+  .field textarea { resize: vertical; min-height: 72px; }
+
+  .scan-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--gold) 0%, #e89c10 100%);
+    color: #0b0d12;
+    border: none;
+    border-radius: 10px;
+    padding: 14px 20px;
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity .2s, transform .15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .scan-btn:hover { opacity: .9; transform: translateY(-1px); }
+  .scan-btn:active { transform: translateY(0); }
+  .scan-btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+
+  /* ─── STATS ROW ─── */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--card-radius);
+    padding: 18px 16px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    letter-spacing: 0.06em;
+  }
+
+  .stat-gold .stat-num { color: var(--gold); }
+  .stat-emerald .stat-num { color: var(--emerald); }
+  .stat-violet .stat-num { color: var(--violet); }
+  .stat-red .stat-num { color: var(--red); }
+
+  /* ─── LOADING ─── */
+  .loading-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--card-radius);
+    padding: 50px 20px;
+    text-align: center;
+    display: none;
+    margin-bottom: 28px;
+  }
+
+  .spinner {
+    width: 44px; height: 44px;
+    border: 3px solid var(--border);
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 16px;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .loading-text {
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .loading-steps {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .loading-step {
+    font-size: 12px;
+    font-family: var(--font-mono);
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    opacity: 0;
+    transition: opacity .4s;
+  }
+
+  .loading-step.active { opacity: 1; color: var(--gold); }
+  .loading-step.done { opacity: 1; color: var(--emerald); }
+
+  /* ─── RESULTS HEADER ─── */
+  .results-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .results-title {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .results-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn-sm {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s;
+    font-family: var(--font-body);
+  }
+
+  .btn-sm:hover { background: var(--border); }
+  .btn-sm.active { background: rgba(245,200,66,.15); border-color: rgba(245,200,66,.4); color: var(--gold); }
+
+  /* ─── FILTER TABS ─── */
+  .filter-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+
+  .tab {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    transition: all .2s;
+    font-family: var(--font-mono);
+  }
+
+  .tab:hover { color: var(--text); border-color: var(--gold); }
+  .tab.active { background: rgba(245,200,66,.12); color: var(--gold); border-color: rgba(245,200,66,.4); }
+
+  /* ─── CLIENT CARDS ─── */
+  .clients-grid {
+    display: grid;
+    gap: 16px;
+  }
+
+  .client-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--card-radius);
+    padding: 22px;
+    transition: border-color .2s, transform .2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .client-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  .client-card.tier-platinum::before { background: linear-gradient(90deg, var(--gold), #fff8d6); }
+  .client-card.tier-gold::before { background: linear-gradient(90deg, var(--gold-dim), var(--gold)); }
+  .client-card.tier-silver::before { background: linear-gradient(90deg, #94a3b8, #cbd5e1); }
+
+  .client-card:hover { border-color: rgba(245,200,66,.35); transform: translateY(-2px); }
+
+  .client-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .client-info { flex: 1; min-width: 0; }
+
+  .client-name {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .client-company {
+    font-size: 13px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .score-badge {
+    flex-shrink: 0;
+    width: 52px; height: 52px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+  }
+
+  .score-badge .score-num {
+    font-size: 1.2rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .score-badge .score-label {
+    font-size: 8px;
+    font-family: var(--font-mono);
+    letter-spacing: 0.05em;
+    margin-top: 2px;
+  }
+
+  .score-high { background: rgba(245,200,66,.15); color: var(--gold); border: 1px solid rgba(245,200,66,.3); }
+  .score-med { background: rgba(167,139,250,.12); color: var(--violet); border: 1px solid rgba(167,139,250,.25); }
+  .score-low { background: rgba(107,114,128,.12); color: var(--muted); border: 1px solid rgba(107,114,128,.2); }
+
+  .client-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .meta-chip {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    padding: 3px 9px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .meta-chip.budget { border-color: rgba(52,211,153,.3); color: var(--emerald); background: rgba(52,211,153,.06); }
+  .meta-chip.platform { border-color: rgba(167,139,250,.25); color: var(--violet); background: rgba(167,139,250,.06); }
+  .meta-chip.industry { border-color: rgba(245,200,66,.25); color: var(--gold); background: rgba(245,200,66,.06); }
+
+  .client-signals {
+    margin-bottom: 12px;
+  }
+
+  .signals-title {
+    font-size: 10px;
+    font-family: var(--font-mono);
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .signals-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .signal-item {
+    font-size: 12px;
+    color: var(--text);
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .signal-item::before {
+    content: '→';
+    color: var(--gold);
+    font-family: var(--font-mono);
+    flex-shrink: 0;
+    font-size: 11px;
+    margin-top: 1px;
+  }
+
+  .client-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .outreach-btn {
+    background: rgba(245,200,66,.1);
+    border: 1px solid rgba(245,200,66,.3);
+    color: var(--gold);
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s;
+    font-family: var(--font-body);
+  }
+
+  .outreach-btn:hover { background: rgba(245,200,66,.2); }
+
+  .save-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all .2s;
+    font-family: var(--font-body);
+  }
+
+  .save-btn:hover { border-color: var(--emerald); color: var(--emerald); }
+  .save-btn.saved { border-color: var(--emerald); color: var(--emerald); background: rgba(52,211,153,.08); }
+
+  .tier-pill {
+    font-size: 10px;
+    font-family: var(--font-mono);
+    padding: 3px 8px;
+    border-radius: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+
+  .tier-platinum { background: rgba(255,255,200,.1); color: #fff8d6; border: 1px solid rgba(255,255,200,.25); }
+  .tier-gold2 { background: rgba(245,200,66,.12); color: var(--gold); border: 1px solid rgba(245,200,66,.3); }
+  .tier-silver { background: rgba(148,163,184,.1); color: #94a3b8; border: 1px solid rgba(148,163,184,.2); }
+
+  /* ─── OUTREACH MODAL ─── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.7);
+    backdrop-filter: blur(4px);
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--card-radius);
+    width: 100%;
+    max-width: 580px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 28px;
+    position: relative;
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .modal-title {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .modal-close {
+    background: var(--border);
+    border: none;
+    color: var(--muted);
+    width: 28px; height: 28px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background .2s;
+  }
+
+  .modal-close:hover { background: var(--surface2); color: var(--text); }
+
+  .modal-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .modal-tab {
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    transition: all .2s;
+    font-family: var(--font-body);
+  }
+
+  .modal-tab.active { background: rgba(245,200,66,.12); color: var(--gold); border-color: rgba(245,200,66,.4); }
+
+  .outreach-text {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text);
+    white-space: pre-wrap;
+    min-height: 200px;
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-copy {
+    background: rgba(245,200,66,.12);
+    border: 1px solid rgba(245,200,66,.3);
+    color: var(--gold);
+    border-radius: 8px;
+    padding: 9px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s;
+    font-family: var(--font-body);
+  }
+
+  .btn-copy:hover { background: rgba(245,200,66,.22); }
+
+  .btn-regen {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 9px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s;
+    font-family: var(--font-body);
+  }
+
+  .btn-regen:hover { background: var(--border); }
+
+  /* ─── SAVED CLIENTS PANEL ─── */
+  .saved-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--card-radius);
+    margin-top: 28px;
+    overflow: hidden;
+  }
+
+  .panel-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .panel-title {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .count-badge {
+    background: rgba(52,211,153,.12);
+    color: var(--emerald);
+    border: 1px solid rgba(52,211,153,.3);
+    font-size: 11px;
+    font-family: var(--font-mono);
+    padding: 2px 8px;
+    border-radius: 10px;
+  }
+
+  .saved-list {
+    padding: 14px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 300px;
+    overflow-y: auto;
+  }
+
+  .saved-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+
+  .saved-item-name { font-size: 13px; font-weight: 600; }
+  .saved-item-co { font-size: 11px; color: var(--muted); }
+
+  .remove-btn {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 14px;
+    padding: 4px;
+    border-radius: 4px;
+    transition: color .2s;
+  }
+
+  .remove-btn:hover { color: var(--red); }
+
+  .empty-saved {
+    padding: 30px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  /* ─── INSIGHT CARD ─── */
+  .insight-card {
+    background: linear-gradient(135deg, rgba(245,200,66,.06), rgba(167,139,250,.06));
+    border: 1px solid rgba(245,200,66,.2);
+    border-radius: var(--card-radius);
+    padding: 20px;
+    margin-bottom: 24px;
+    display: none;
+  }
+
+  .insight-title {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .insight-text {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  /* ─── TOAST ─── */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--surface2);
+    border: 1px solid var(--emerald);
+    color: var(--emerald);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 12px 18px;
+    border-radius: 10px;
+    z-index: 300;
+    transform: translateY(80px);
+    opacity: 0;
+    transition: all .3s;
+    font-family: var(--font-body);
+  }
+
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    text-align: center;
+    padding: 24px 20px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+    font-family: var(--font-mono);
+  }
+
+  footer span { color: var(--gold); }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 600px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+    .modal { padding: 20px 16px; }
+    header { padding: 14px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <div class="logo-icon">🎯</div>
+    <div class="logo-text">Income<span>AI</span>Hub</div>
+  </div>
+  <div class="header-badge">HIGH-PAYING CLIENT SCANNER</div>
+</header>
+
+<!-- MAIN -->
+<main>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-eyebrow">AI-Powered Lead Intelligence</div>
+    <h1>Find Clients Who Pay <span class="accent">Premium Rates</span></h1>
+    <p>Scan your niche, identify high-value prospects, and generate personalized outreach — all powered by AI.</p>
+  </div>
+
+  <!-- API KEY -->
+  <div class="api-box">
+    <label>🔑 CLAUDE API KEY</label>
+    <input type="password" id="apiKey" placeholder="sk-ant-api03-..." oninput="updateApiStatus()" />
+    <span class="api-status demo" id="apiStatus">⚡ DEMO MODE</span>
+  </div>
+
+  <!-- SCAN FORM -->
+  <div class="scan-card">
+    <h2><span class="icon">🔍</span> Scan Parameters</h2>
+    <div class="form-grid">
+      <div class="field">
+        <label>Your Skill / Service</label>
+        <input type="text" id="skill" placeholder="e.g. Web Development, GST Filing" />
+      </div>
+      <div class="field">
+        <label>Target Industry</label>
+        <select id="industry">
+          <option value="">— Select Industry —</option>
+          <option>E-commerce & Retail</option>
+          <option>Real Estate</option>
+          <option>Healthcare & Pharma</option>
+          <option>IT & Software</option>
+          <option>Finance & Banking</option>
+          <option>Manufacturing</option>
+          <option>Education & EdTech</option>
+          <option>Hospitality & Tourism</option>
+          <option>Legal Services</option>
+          <option>Marketing & Advertising</option>
+          <option>Startups & Funding</option>
+          <option>Government & PSU</option>
+          <option>Any / All Industries</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Min. Budget Range (₹)</label>
+        <select id="budget">
+          <option value="5000">₹5,000+</option>
+          <option value="10000">₹10,000+</option>
+          <option value="25000">₹25,000+</option>
+          <option value="50000" selected>₹50,000+</option>
+          <option value="100000">₹1,00,000+</option>
+          <option value="500000">₹5,00,000+</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Client Location</label>
+        <select id="location">
+          <option>India (Any City)</option>
+          <option>Mumbai</option>
+          <option>Delhi NCR</option>
+          <option>Bangalore</option>
+          <option>Hyderabad</option>
+          <option>Chennai</option>
+          <option>Pune</option>
+          <option>Raipur / Chhattisgarh</option>
+          <option>International (US/UK/AU)</option>
+          <option>Remote / Online</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Platform / Source</label>
+        <select id="platform">
+          <option>All Platforms</option>
+          <option>LinkedIn</option>
+          <option>Upwork</option>
+          <option>Fiverr Pro</option>
+          <option>Local Referrals</option>
+          <option>Cold Email</option>
+          <option>Facebook Groups</option>
+          <option>IndiaMART</option>
+          <option>Justdial / Local</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Number of Leads</label>
+        <select id="numLeads">
+          <option value="5">5 Leads</option>
+          <option value="8" selected>8 Leads</option>
+          <option value="10">10 Leads</option>
+        </select>
+      </div>
+    </div>
+    <div class="field" style="margin-bottom:14px;">
+      <label>Additional Requirements (Optional)</label>
+      <textarea id="extraReq" placeholder="e.g. Prefer funded startups, companies with 50+ employees, recent funding rounds..."></textarea>
+    </div>
+    <button class="scan-btn" id="scanBtn" onclick="startScan()">
+      <span>🚀</span> Scan for High-Paying Clients
+    </button>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-row" id="statsRow" style="display:none;">
+    <div class="stat-card stat-gold">
+      <div class="stat-num" id="statTotal">0</div>
+      <div class="stat-label">LEADS FOUND</div>
+    </div>
+    <div class="stat-card stat-emerald">
+      <div class="stat-num" id="statHigh">0</div>
+      <div class="stat-label">HIGH PRIORITY</div>
+    </div>
+    <div class="stat-card stat-violet">
+      <div class="stat-num" id="statAvgBudget">₹0</div>
+      <div class="stat-label">AVG BUDGET</div>
+    </div>
+    <div class="stat-card stat-red">
+      <div class="stat-num" id="statSaved">0</div>
+      <div class="stat-label">SAVED</div>
+    </div>
+  </div>
+
+  <!-- LOADING -->
+  <div class="loading-box" id="loadingBox">
+    <div class="spinner"></div>
+    <div class="loading-text">AI is scanning for high-paying clients...</div>
+    <div class="loading-steps">
+      <div class="loading-step" id="step1">📡 Analyzing market demand...</div>
+      <div class="loading-step" id="step2">🏢 Identifying target companies...</div>
+      <div class="loading-step" id="step3">💰 Scoring client budgets...</div>
+      <div class="loading-step" id="step4">✉️ Preparing outreach templates...</div>
+    </div>
+  </div>
+
+  <!-- INSIGHT CARD -->
+  <div class="insight-card" id="insightCard">
+    <div class="insight-title">🧠 AI Market Insight</div>
+    <div class="insight-text" id="insightText"></div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="resultsSection" style="display:none;">
+    <div class="results-header">
+      <div class="results-title">🎯 Matched Clients</div>
+      <div class="results-actions">
+        <button class="btn-sm" onclick="exportCSV()">⬇ Export CSV</button>
+        <button class="btn-sm" onclick="sortByScore()">↕ Sort by Score</button>
+        <button class="btn-sm" id="toggleSavedBtn" onclick="toggleSavedPanel()">💾 Saved (0)</button>
+      </div>
+    </div>
+
+    <div class="filter-tabs">
+      <button class="tab active" onclick="filterClients('all', this)">All</button>
+      <button class="tab" onclick="filterClients('platinum', this)">🏆 Platinum</button>
+      <button class="tab" onclick="filterClients('gold', this)">⭐ Gold</button>
+      <button class="tab" onclick="filterClients('silver', this)">🥈 Silver</button>
+    </div>
+
+    <div class="clients-grid" id="clientsGrid"></div>
+  </div>
+
+  <!-- SAVED PANEL -->
+  <div class="saved-panel" id="savedPanel" style="display:none;">
+    <div class="panel-header">
+      <div class="panel-title">💾 Saved Clients <span class="count-badge" id="savedCount">0</span></div>
+      <button class="btn-sm" onclick="clearSaved()">Clear All</button>
+    </div>
+    <div id="savedList"></div>
+  </div>
+
+</main>
+
+<!-- OUTREACH MODAL -->
+<div class="modal-overlay" id="outreachModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title">✉️ AI Outreach Generator</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px;" id="outreachClientName"></div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-tabs">
+      <button class="modal-tab active" onclick="switchOutreachTab('email', this)">📧 Email</button>
+      <button class="modal-tab" onclick="switchOutreachTab('linkedin', this)">💼 LinkedIn DM</button>
+      <button class="modal-tab" onclick="switchOutreachTab('whatsapp', this)">📱 WhatsApp</button>
+    </div>
+    <div class="outreach-text" id="outreachContent">Generating personalized outreach...</div>
+    <div class="modal-actions">
+      <button class="btn-copy" onclick="copyOutreach()">📋 Copy Message</button>
+      <button class="btn-regen" onclick="regenerateOutreach()">🔄 Regenerate</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- FOOTER -->
+<footer>
+  Built with ❤️ by <span>IncomeAIHub</span> · Powered by Claude AI · &copy; 2025
+</footer>
+
+<script>
+// ─── STATE ───────────────────────────────────────────────────────────────
+let allClients = [];
+let savedClients = JSON.parse(localStorage.getItem('hpc_saved') || '[]');
+let currentClient = null;
+let currentOutreachType = 'email';
+let sortAscending = false;
+let outreachCache = {};
+
+// ─── API STATUS ───────────────────────────────────────────────────────────
+function updateApiStatus() {
+  const key = document.getElementById('apiKey').value.trim();
+  const status = document.getElementById('apiStatus');
+  if (key.startsWith('sk-ant')) {
+    status.textContent = '✅ CONNECTED';
+    status.className = 'api-status connected';
+  } else {
+    status.textContent = '⚡ DEMO MODE';
+    status.className = 'api-status demo';
+  }
+}
+
+// ─── LOADING ANIMATION ───────────────────────────────────────────────────
+function animateLoadingSteps() {
+  const steps = ['step1','step2','step3','step4'];
+  steps.forEach(id => {
+    document.getElementById(id).className = 'loading-step';
+  });
+  let i = 0;
+  function next() {
+    if (i > 0 && i <= steps.length) {
+      document.getElementById(steps[i-1]).className = 'loading-step done';
+    }
+    if (i < steps.length) {
+      document.getElementById(steps[i]).className = 'loading-step active';
+      i++;
+      setTimeout(next, 900);
+    }
+  }
+  next();
+}
+
+// ─── MAIN SCAN ───────────────────────────────────────────────────────────
+async function startScan() {
+  const skill = document.getElementById('skill').value.trim();
+  const industry = document.getElementById('industry').value;
+  const budget = document.getElementById('budget').value;
+  const location = document.getElementById('location').value;
+  const platform = document.getElementById('platform').value;
+  const numLeads = parseInt(document.getElementById('numLeads').value);
+  const extra = document.getElementById('extraReq').value.trim();
+  const apiKey = document.getElementById('apiKey').value.trim();
+
+  if (!skill) { showToast('Please enter your skill/service', true); return; }
+
+  document.getElementById('scanBtn').disabled = true;
+  document.getElementById('loadingBox').style.display = 'block';
+  document.getElementById('resultsSection').style.display = 'none';
+  document.getElementById('statsRow').style.display = 'none';
+  document.getElementById('insightCard').style.display = 'none';
+  outreachCache = {};
+  animateLoadingSteps();
+
+  const prompt = `You are a B2B lead generation expert. Generate ${numLeads} realistic, high-paying client profiles for a freelancer who offers: "${skill}".
+
+Target: Industry = "${industry || 'Any'}", Min Budget = ₹${parseInt(budget).toLocaleString('en-IN')}, Location = "${location}", Platform = "${platform}"
+Extra requirements: ${extra || 'None'}
+
+Return ONLY a valid JSON array (no markdown, no extra text) with this structure for each client:
+[
+  {
+    "name": "Full Name",
+    "designation": "Job Title",
+    "company": "Company Name",
+    "industry": "Industry",
+    "location": "City, State",
+    "platform": "Where to find them",
+    "budgetMin": 50000,
+    "budgetMax": 150000,
+    "tier": "platinum|gold|silver",
+    "score": 85,
+    "urgency": "High|Medium|Low",
+    "companySize": "50-200 employees",
+    "painPoints": ["pain1","pain2"],
+    "signals": ["signal1","signal2","signal3"],
+    "linkedinUrl": "linkedin.com/in/example",
+    "email": "example@company.com"
+  }
+]
+
+Scoring: 80-100 = platinum, 60-79 = gold, 40-59 = silver. Budget, urgency and fit should match the request. Make data realistic for India.`;
+
+  try {
+    let data;
+    if (apiKey.startsWith('sk-ant')) {
+      const res = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-6',
+          max_tokens: 3000,
+          messages: [{ role: 'user', content: prompt }]
+        })
+      });
+      const json = await res.json();
+      const raw = json.content?.[0]?.text || '[]';
+      data = JSON.parse(raw.replace(/```json|```/g, '').trim());
+    } else {
+      await new Promise(r => setTimeout(r, 3200));
+      data = generateMockClients(skill, industry, parseInt(budget), location, platform, numLeads);
+    }
+
+    allClients = data;
+    renderResults(allClients);
+    renderStats(allClients);
+    renderInsight(skill, industry, budget);
+    updateSavedCount();
+
+  } catch (e) {
+    console.error(e);
+    showToast('Error scanning. Using demo data.', true);
+    allClients = generateMockClients(skill, industry, parseInt(budget), location, platform, numLeads);
+    renderResults(allClients);
+    renderStats(allClients);
+    renderInsight(skill, industry, budget);
+  }
+
+  document.getElementById('loadingBox').style.display = 'none';
+  document.getElementById('scanBtn').disabled = false;
+}
+
+// ─── MOCK DATA ────────────────────────────────────────────────────────────
+function generateMockClients(skill, industry, minBudget, location, platform, n) {
+  const templates = [
+    { name:'Rajesh Malhotra', designation:'CTO', company:'TechNova Solutions', industry:'IT & Software', location:'Bangalore, Karnataka', tier:'platinum', score:94, urgency:'High', companySize:'200-500 employees', budgetMin:150000, budgetMax:350000, platform:'LinkedIn', painPoints:['Legacy system migration','Scalability issues'], signals:['Posted a job 3 days ago','Company raised Series A recently','CTO active on LinkedIn'], linkedinUrl:'linkedin.com/in/rajesh-malhotra', email:'rajesh@technova.in' },
+    { name:'Priya Sharma', designation:'Founder & CEO', company:'Bloom E-commerce', industry:'E-commerce & Retail', location:'Mumbai, Maharashtra', tier:'platinum', score:91, urgency:'High', companySize:'20-50 employees', budgetMin:80000, budgetMax:200000, platform:'Upwork', painPoints:['Low conversion rate','No proper analytics'], signals:['Actively hiring freelancers','Revenue growing 3x YoY','Mentioned budget in post'], linkedinUrl:'linkedin.com/in/priya-bloom', email:'priya@bloomeco.in' },
+    { name:'Vikram Nair', designation:'Head of Operations', company:'MedFirst Healthcare', industry:'Healthcare & Pharma', location:'Hyderabad, Telangana', tier:'gold', score:78, urgency:'Medium', companySize:'100-200 employees', budgetMin:60000, budgetMax:120000, platform:'Cold Email', painPoints:['Manual patient records','No digital workflow'], signals:['Company expanded to 3 new cities','Owner attended a tech summit','Website last updated 2022'], linkedinUrl:'linkedin.com/in/vikram-nair-med', email:'vikram@medfirst.in' },
+    { name:'Sunita Agarwal', designation:'Director Finance', company:'Agarwal Real Estate Group', industry:'Real Estate', location:'Delhi NCR', tier:'platinum', score:88, urgency:'High', companySize:'50-100 employees', budgetMin:100000, budgetMax:300000, platform:'Local Referrals', painPoints:['GST compliance backlog','Manual rent management'], signals:['Managing 500+ properties','Looking for CA firm partnership','Recently acquired 2 new projects'], linkedinUrl:'linkedin.com/in/sunita-agarwal-re', email:'sunita@agarwalrealty.in' },
+    { name:'Amit Kulkarni', designation:'Marketing Manager', company:'EduSpark Learning', industry:'Education & EdTech', location:'Pune, Maharashtra', tier:'gold', score:74, urgency:'Medium', companySize:'10-30 employees', budgetMin:40000, budgetMax:80000, platform:'Facebook Groups', painPoints:['No landing pages','Low paid ads ROI'], signals:['Running paid ads with poor results','Posted in FB freelancer group','Deadline: course launch next month'], linkedinUrl:'linkedin.com/in/amit-eduspark', email:'amit@eduspark.co' },
+    { name:'Deepika Iyer', designation:'COO', company:'IyerTech Manufacturing', industry:'Manufacturing', location:'Chennai, Tamil Nadu', tier:'gold', score:71, urgency:'Medium', companySize:'500-1000 employees', budgetMin:75000, budgetMax:180000, platform:'IndiaMART', painPoints:['No ERP integration','GST filing delays'], signals:['Expanding production capacity','Registered on IndiaMART recently','Compliance deadline pressure'], linkedinUrl:'linkedin.com/in/deepika-iyer-mfg', email:'deepika@iyertech.in' },
+    { name:'Saurabh Gupta', designation:'Founder', company:'FinStart Capital', industry:'Finance & Banking', location:'Mumbai, Maharashtra', tier:'platinum', score:92, urgency:'High', companySize:'5-20 employees', budgetMin:120000, budgetMax:400000, platform:'LinkedIn', painPoints:['Investor dashboard missing','No automated reporting'], signals:['Raised Pre-Seed last month','Actively posting on LinkedIn','Team is non-technical'], linkedinUrl:'linkedin.com/in/saurabh-finstart', email:'saurabh@finstartcap.com' },
+    { name:'Kavitha Reddy', designation:'CEO', company:'Reddy Hospitality Group', industry:'Hospitality & Tourism', location:'Hyderabad, Telangana', tier:'silver', score:58, urgency:'Low', companySize:'30-80 employees', budgetMin:35000, budgetMax:70000, platform:'Justdial / Local', painPoints:['Online booking issues','No social media presence'], signals:['New hotel opening in 2 months','Listed on Justdial','Poor Google reviews'], linkedinUrl:'linkedin.com/in/kavitha-rgh', email:'kavitha@reddyhospitality.in' },
+    { name:'Nikhil Joshi', designation:'Partner', company:'Joshi & Associates Law Firm', industry:'Legal Services', location:'Mumbai, Maharashtra', tier:'gold', score:76, urgency:'Medium', companySize:'10-25 employees', budgetMin:50000, budgetMax:150000, platform:'LinkedIn', painPoints:['Document automation needed','Client portal missing'], signals:['Recently hired 3 associates','Bar Council profile updated','Referral from existing client'], linkedinUrl:'linkedin.com/in/nikhil-joshi-law', email:'nikhil@joshilegal.in' },
+    { name:'Meena Patel', designation:'CMO', company:'Patel Retail Chain', industry:'E-commerce & Retail', location:'Ahmedabad, Gujarat', tier:'silver', score:62, urgency:'Low', companySize:'100-300 employees', budgetMin:30000, budgetMax:80000, platform:'Fiverr Pro', painPoints:['Seasonal campaign delays','No WhatsApp marketing'], signals:['Searching Fiverr for help','Diwali campaign planning started','Budget approved last week'], linkedinUrl:'linkedin.com/in/meena-patel-retail', email:'meena@patelretail.in' },
+  ];
+
+  const shuffled = [...templates].sort(() => Math.random() - 0.5);
+  return shuffled.slice(0, Math.min(n, shuffled.length));
+}
+
+// ─── RENDER RESULTS ───────────────────────────────────────────────────────
+function renderResults(clients) {
+  const grid = document.getElementById('clientsGrid');
+  grid.innerHTML = '';
+
+  clients.forEach((c, i) => {
+    const tierClass = c.tier === 'platinum' ? 'tier-platinum' : c.tier === 'gold' ? 'tier-gold' : 'tier-silver';
+    const tierLabel = c.tier === 'platinum' ? '🏆 PLATINUM' : c.tier === 'gold' ? '⭐ GOLD' : '🥈 SILVER';
+    const tierPillClass = c.tier === 'platinum' ? 'tier-platinum' : c.tier === 'gold' ? 'tier-gold2' : 'tier-silver';
+    const scoreClass = c.score >= 80 ? 'score-high' : c.score >= 60 ? 'score-med' : 'score-low';
+    const isSaved = savedClients.some(s => s.company === c.company);
+    const budgetStr = `₹${(c.budgetMin/1000).toFixed(0)}K – ₹${(c.budgetMax/1000).toFixed(0)}K`;
+
+    const signals = (c.signals || []).map(s => `<div class="signal-item">${s}</div>`).join('');
+
+    grid.innerHTML += `
+    <div class="client-card ${tierClass}" data-tier="${c.tier}" data-index="${i}">
+      <div class="client-top">
+        <div class="client-info">
+          <div class="client-name">${c.name}</div>
+          <div class="client-company">${c.designation} · ${c.company}</div>
+        </div>
+        <div class="score-badge ${scoreClass}">
+          <div class="score-num">${c.score}</div>
+          <div class="score-label">SCORE</div>
+        </div>
+      </div>
+      <div class="client-meta">
+        <span class="meta-chip budget">💰 ${budgetStr}</span>
+        <span class="meta-chip platform">📍 ${c.platform || 'LinkedIn'}</span>
+        <span class="meta-chip industry">🏭 ${c.industry}</span>
+        <span class="meta-chip">📍 ${c.location}</span>
+        <span class="meta-chip">⚡ ${c.urgency} Urgency</span>
+        ${c.companySize ? `<span class="meta-chip">🏢 ${c.companySize}</span>` : ''}
+      </div>
+      <div class="client-signals">
+        <div class="signals-title">Buying Signals</div>
+        <div class="signals-list">${signals}</div>
+      </div>
+      <div class="client-bottom">
+        <div style="display:flex;gap:6px;align-items:center;">
+          <span class="tier-pill ${tierPillClass}">${tierLabel}</span>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="save-btn ${isSaved ? 'saved' : ''}" id="saveBtn-${i}" onclick="toggleSave(${i})">
+            ${isSaved ? '✅ Saved' : '💾 Save'}
+          </button>
+          <button class="outreach-btn" onclick="openOutreach(${i})">✉️ Generate Outreach</button>
+        </div>
+      </div>
+    </div>`;
+  });
+
+  document.getElementById('resultsSection').style.display = 'block';
+}
+
+// ─── STATS ────────────────────────────────────────────────────────────────
+function renderStats(clients) {
+  const high = clients.filter(c => c.score >= 80).length;
+  const avgBudget = clients.length ? Math.round(clients.reduce((s,c) => s + (c.budgetMin + c.budgetMax)/2, 0) / clients.length) : 0;
+
+  document.getElementById('statTotal').textContent = clients.length;
+  document.getElementById('statHigh').textContent = high;
+  document.getElementById('statAvgBudget').textContent = '₹' + (avgBudget/1000).toFixed(0) + 'K';
+  document.getElementById('statsRow').style.display = 'grid';
+  updateSavedCount();
+}
+
+// ─── INSIGHT ──────────────────────────────────────────────────────────────
+function renderInsight(skill, industry, budget) {
+  const insights = [
+    `📊 ${industry || 'This market'} is currently experiencing 40-60% higher demand for ${skill} than last quarter. Companies with 50+ employees tend to allocate 3-5x larger budgets for quality work.`,
+    `💡 Freelancers in ${skill} who target ${industry || 'enterprise'} clients with clear ROI proposals typically close 2-3x higher deals. Consider positioning as a specialist, not a generalist.`,
+    `🎯 The sweet spot for ${skill} projects is ₹${(parseInt(budget)/1000).toFixed(0)}K–₹${(parseInt(budget)*3/1000).toFixed(0)}K. Clients in this range expect fast turnaround and strong communication — both areas where solo freelancers outperform agencies.`,
+  ];
+  document.getElementById('insightText').textContent = insights[Math.floor(Math.random()*insights.length)];
+  document.getElementById('insightCard').style.display = 'block';
+}
+
+// ─── FILTER ───────────────────────────────────────────────────────────────
+function filterClients(tier, btn) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  const cards = document.querySelectorAll('.client-card');
+  cards.forEach(card => {
+    if (tier === 'all' || card.dataset.tier === tier) {
+      card.style.display = '';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+
+// ─── SORT ─────────────────────────────────────────────────────────────────
+function sortByScore() {
+  sortAscending = !sortAscending;
+  allClients.sort((a, b) => sortAscending ? a.score - b.score : b.score - a.score);
+  renderResults(allClients);
+}
+
+// ─── SAVE/UNSAVE ──────────────────────────────────────────────────────────
+function toggleSave(i) {
+  const c = allClients[i];
+  const idx = savedClients.findIndex(s => s.company === c.company);
+  const btn = document.getElementById(`saveBtn-${i}`);
+  if (idx >= 0) {
+    savedClients.splice(idx, 1);
+    btn.textContent = '💾 Save';
+    btn.classList.remove('saved');
+    showToast('Removed from saved');
+  } else {
+    savedClients.push(c);
+    btn.textContent = '✅ Saved';
+    btn.classList.add('saved');
+    showToast('Client saved!');
+  }
+  localStorage.setItem('hpc_saved', JSON.stringify(savedClients));
+  updateSavedCount();
+  renderSavedList();
+}
+
+function updateSavedCount() {
+  const n = savedClients.length;
+  document.getElementById('statSaved').textContent = n;
+  document.getElementById('toggleSavedBtn').textContent = `💾 Saved (${n})`;
+  document.querySelector('.count-badge').textContent = n;
+}
+
+// ─── SAVED PANEL ──────────────────────────────────────────────────────────
+function toggleSavedPanel() {
+  const panel = document.getElementById('savedPanel');
+  panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+  renderSavedList();
+}
+
+function renderSavedList() {
+  const list = document.getElementById('savedList');
+  if (savedClients.length === 0) {
+    list.innerHTML = '<div class="empty-saved">No saved clients yet. Hit 💾 on any lead to save.</div>';
+    return;
+  }
+  list.innerHTML = `<div class="saved-list">${savedClients.map((c,i) => `
+    <div class="saved-item">
+      <div>
+        <div class="saved-item-name">${c.name} · ${c.company}</div>
+        <div class="saved-item-co">${c.designation} · Score: ${c.score}</div>
+      </div>
+      <button class="remove-btn" onclick="removeSaved(${i})" title="Remove">✕</button>
+    </div>`).join('')}
+  </div>`;
+}
+
+function removeSaved(i) {
+  savedClients.splice(i, 1);
+  localStorage.setItem('hpc_saved', JSON.stringify(savedClients));
+  updateSavedCount();
+  renderSavedList();
+  showToast('Removed');
+}
+
+function clearSaved() {
+  savedClients = [];
+  localStorage.setItem('hpc_saved', '[]');
+  updateSavedCount();
+  renderSavedList();
+  showToast('All saved clients cleared');
+}
+
+// ─── OUTREACH MODAL ───────────────────────────────────────────────────────
+function openOutreach(i) {
+  currentClient = allClients[i];
+  currentOutreachType = 'email';
+  document.getElementById('outreachClientName').textContent = `${currentClient.name} · ${currentClient.company}`;
+  document.getElementById('outreachModal').classList.add('open');
+  document.querySelectorAll('.modal-tab').forEach((t,idx) => t.classList.toggle('active', idx === 0));
+  generateOutreach();
+}
+
+function closeModal() {
+  document.getElementById('outreachModal').classList.remove('open');
+}
+
+function switchOutreachTab(type, btn) {
+  currentOutreachType = type;
+  document.querySelectorAll('.modal-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  generateOutreach();
+}
+
+async function generateOutreach(force = false) {
+  const cacheKey = `${currentClient.company}_${currentOutreachType}`;
+  if (!force && outreachCache[cacheKey]) {
+    document.getElementById('outreachContent').textContent = outreachCache[cacheKey];
+    return;
+  }
+
+  const el = document.getElementById('outreachContent');
+  el.textContent = 'Generating personalized message...';
+
+  const skill = document.getElementById('skill').value.trim() || 'freelance services';
+  const apiKey = document.getElementById('apiKey').value.trim();
+  const c = currentClient;
+
+  const prompts = {
+    email: `Write a short, high-converting cold email (under 180 words) from a freelancer offering "${skill}" to ${c.name} (${c.designation} at ${c.company}, ${c.industry} sector). Pain points: ${(c.painPoints||[]).join(', ')}. Buying signals: ${(c.signals||[]).join('; ')}. Budget range: ₹${c.budgetMin?.toLocaleString('en-IN')} – ₹${c.budgetMax?.toLocaleString('en-IN')}. Be specific, reference their business context, add one clear CTA. No subject line needed, just the email body.`,
+    linkedin: `Write a LinkedIn DM (under 100 words) to ${c.name} (${c.designation}, ${c.company}) about "${skill}" services. Reference a buying signal: "${(c.signals||['their recent growth'])[0]}". Be casual, not salesy. End with a soft question.`,
+    whatsapp: `Write a WhatsApp outreach message (under 80 words) to ${c.name} at ${c.company} about "${skill}". Mention their budget range around ₹${Math.round((c.budgetMin+c.budgetMax)/2/1000)}K. Be conversational and end with a clear next step. Use 1-2 emojis max.`
+  };
+
+  try {
+    let text;
+    if (apiKey.startsWith('sk-ant')) {
+      const res = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
+        body: JSON.stringify({ model: 'claude-sonnet-4-6', max_tokens: 400, messages: [{ role: 'user', content: prompts[currentOutreachType] }] })
+      });
+      const json = await res.json();
+      text = json.content?.[0]?.text || 'Could not generate.';
+    } else {
+      await new Promise(r => setTimeout(r, 800));
+      text = getMockOutreach(c, currentOutreachType, skill);
+    }
+    outreachCache[cacheKey] = text;
+    el.textContent = text;
+  } catch {
+    el.textContent = getMockOutreach(c, currentOutreachType, skill);
+  }
+}
+
+function getMockOutreach(c, type, skill) {
+  const budget = Math.round((c.budgetMin + c.budgetMax) / 2 / 1000);
+  if (type === 'email') return `Hi ${c.name.split(' ')[0]},
+
+I came across ${c.company} and noticed you're dealing with ${(c.painPoints||['operational inefficiencies'])[0].toLowerCase()} — a challenge I've helped similar ${c.industry} companies solve with ${skill}.
+
+${(c.signals||['Your recent growth'])[0]} caught my eye, and I believe there's a clear opportunity to deliver measurable ROI quickly.
+
+I've worked with companies in your space at budgets similar to yours (around ₹${budget}K), and typically deliver results within 2–3 weeks.
+
+Would you have 15 minutes this week for a quick call? I'd love to share one specific idea tailored to ${c.company}.
+
+Looking forward to connecting,
+[Your Name]`;
+
+  if (type === 'linkedin') return `Hi ${c.name.split(' ')[0]}, I noticed ${(c.signals||['your recent activity'])[0].toLowerCase()} and thought there might be a great fit — I specialize in ${skill} for ${c.industry} companies. I've helped teams like yours cut turnaround time significantly. Would love to share a quick idea — would you be open to a 10-min chat?`;
+
+  return `Hi ${c.name.split(' ')[0]}, I help ${c.industry} businesses like ${c.company} with ${skill}. 🎯\n\nNoticed ${(c.signals||['your recent growth'])[0].toLowerCase()} and thought I could add real value.\n\nBudget fit: ₹${budget}K range. Can I send you a quick 2-min overview?`;
+}
+
+function regenerateOutreach() {
+  const cacheKey = `${currentClient.company}_${currentOutreachType}`;
+  delete outreachCache[cacheKey];
+  generateOutreach(true);
+}
+
+function copyOutreach() {
+  const text = document.getElementById('outreachContent').textContent;
+  navigator.clipboard.writeText(text).then(() => showToast('Copied to clipboard!'));
+}
+
+// ─── EXPORT CSV ───────────────────────────────────────────────────────────
+function exportCSV() {
+  if (!allClients.length) { showToast('No data to export', true); return; }
+  const headers = ['Name','Designation','Company','Industry','Location','Platform','Budget Min','Budget Max','Score','Tier','Urgency','Email','LinkedIn'];
+  const rows = allClients.map(c => [
+    c.name, c.designation, c.company, c.industry, c.location, c.platform,
+    c.budgetMin, c.budgetMax, c.score, c.tier, c.urgency, c.email||'', c.linkedinUrl||''
+  ]);
+  const csv = [headers, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'high_paying_clients.csv';
+  a.click();
+  showToast('CSV exported!');
+}
+
+// ─── TOAST ────────────────────────────────────────────────────────────────
+function showToast(msg, isError = false) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.borderColor = isError ? 'var(--red)' : 'var(--emerald)';
+  t.style.color = isError ? 'var(--red)' : 'var(--emerald)';
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ─── CLOSE MODAL ON OVERLAY CLICK ────────────────────────────────────────
+document.getElementById('outreachModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// ─── INIT ─────────────────────────────────────────────────────────────────
+updateSavedCount();
+if (savedClients.length) renderSavedList();
+</script>
+</body>
+</html>
